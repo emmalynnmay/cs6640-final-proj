@@ -9,19 +9,19 @@ Emma May
 Create virtual environment:
 
 ```
-python3 -m venv my_env
+$(brew --prefix python@3.12)/bin/python3.12 -m venv .venv
 ```
 
 Activate virtual environment:
 
 ```
-source my_env/bin/activate
+source .venv/bin/activate
 ```
 
 Install dependencies:
 
 ```
-pip3 install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 Run notebook.

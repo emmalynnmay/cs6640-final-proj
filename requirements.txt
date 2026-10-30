@@ -1,1 +1,4 @@
-
+torch
+torchvision
+matplotlib
+"numpy<2"
