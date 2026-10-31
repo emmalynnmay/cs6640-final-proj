@@ -11,11 +11,19 @@ Create virtual environment:
 ```
 $(brew --prefix python@3.12)/bin/python3.12 -m venv .venv
 ```
+or
+```
+python3 -m venv my_env
+```
 
 Activate virtual environment:
 
 ```
 source .venv/bin/activate
+```
+or
+```
+source my_env/bin/activate
 ```
 
 Install dependencies:
@@ -31,3 +39,6 @@ Deactivate virtual environment:
 ```
 deactivate
 ```
+
+## Other Helpful Commands
+* Watch the GPU: `watch -n 1 nvidia-smi`
