@@ -43,3 +43,4 @@ deactivate
 ## Other Helpful Commands
 * Watch the GPU: `watch -n 1 nvidia-smi`
 * Run training: `python train.py --name standard --seed 0 --epochs 200`
+* Evaluate: `python evaluate.py --run runs/standard_seed0`
