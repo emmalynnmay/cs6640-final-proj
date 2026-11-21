@@ -1,0 +1,4 @@
+method,n_seeds,clean_mean,clean_std,corrupted_mean,corrupted_std,gap_mean,gap_std,corrupted_per_seed
+standard,3,94.5367,0.0611,73.0873,0.8123,21.4494,0.8493,73.73 73.35 72.18
+mixup,3,95.63,0.0819,78.3467,0.1524,17.2833,0.2255,78.46 78.17 78.41
+cutmix,3,96.02,0.19,70.934,0.355,25.086,0.4536,70.55 71.24 71.01
