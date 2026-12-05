@@ -10,16 +10,10 @@ Or from a terminal:
     python analysis.py --results runs/all_cifar10c_results.csv --out_dir results
 
 Outputs (in out_dir):
-  tables  : table_main, table_per_corruption, table_category   (.csv for analysis, .tex for the paper)
+  tables  : table_main, table_per_corruption, table_category   (.csv and .tex)
   figures : fig_per_corruption, fig_severity_overall, fig_severity_grid, fig_delta_heatmap   (.pdf + .png)
-
-Conventions used throughout:
-  * "mean +/- std" is over seeds (sample standard deviation, ddof=1; needs 2+ seeds).
-  * Per-corruption accuracy = average over the 5 severity levels, computed separately for each
-    seed, then summarized over seeds.
-  * "Corrupted accuracy" = average over all 75 corruption settings (15 types x 5 severities).
-  * The .tex tables use \\toprule/\\midrule/\\bottomrule, so add \\usepackage{booktabs} to your paper.
 """
+
 import argparse
 import csv
 from pathlib import Path

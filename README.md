@@ -4,24 +4,29 @@ CS 6640 - Artificial Neural Networks
 
 Emma May
 
-## Usage
+## Repository Structure
+* `/results`: Holds results from my experimentation, including generated tables and figures.
+* `/runs`: Holds raw data results from my experimentation.
+* `analysis.py`: Turns runs/all_cifar10c_results.csv (made by evaluate.py) into tables and figures.
+* `misc.ipynb`: Mixed use Jupyter notebook. 
+    * Extracts datasets to prepare for use.
+    * Verifies that CIFAR-10 and CIFAR-10-C agree on labels.
+    * Shows examples of CIFAR-10-C corruptions.
+    * Verifies Pytorch is running on a GPU, as expected. This is important to make training times feasible (they still take a long time).
+    * Displays the generated figures and tables after result analysis.
+* `evaluate.py`: Evaluates trained models on clean CIFAR-10 and on CIFAR-10-C (15 corruptions x 5 severities).
+* `train.py`: Trains ResNet-18 from scratch on CIFAR-10 with three augmentation methods.
 
-Create virtual environment:
+## Setup
 
-```
-$(brew --prefix python@3.12)/bin/python3.12 -m venv .venv
-```
-or
+Create a virtual environment:
+
 ```
 python3 -m venv my_env
 ```
 
-Activate virtual environment:
+Activate your virtual environment:
 
-```
-source .venv/bin/activate
-```
-or
 ```
 source my_env/bin/activate
 ```
@@ -29,16 +34,14 @@ source my_env/bin/activate
 Install dependencies:
 
 ```
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
 
-Run notebooks.
+Download the datasets (may take a long time):
+* [CIFAR-10](https://cave.cs.toronto.edu/kriz/cifar.html)
+* [CIFAR-10-C](https://zenodo.org/records/2535967)
 
-Deactivate virtual environment:
-
-```
-deactivate
-```
+Make sure you put them in a `/data` directory.
 
 ## Train & Evaluate the Models
 
@@ -55,6 +58,8 @@ python train.py --method cutmix --seed 1 --epochs 200
 python train.py --method cutmix --seed 2 --epochs 200
 ```
 
+Note that it may take a very long time to train the models, especially if you are not running on a good GPU.
+
 Evaluate all models:
 ```
 python evaluate.py --runs_dir runs
@@ -62,7 +67,10 @@ python evaluate.py --runs_dir runs
 
 The eval script can be run at any point in the model training process to update its record. Models that have already been evaluated will be skipped, and saved results will be loaded and applied to the calculation at the end.
 
+Generate figures and tables for analysis:
+```
+python analysis.py --results runs/all_cifar10c_results.csv --out_dir results
+```
+
 ## Other Helpful Commands
-* Watch the GPU: `watch -n 1 nvidia-smi`
-* Run training: `python train.py --name standard --seed 0 --epochs 200`
-* Evaluate: `python evaluate.py --run runs/standard_seed0`
+* Watch the GPU (on my PC, at least): `watch -n 1 nvidia-smi`

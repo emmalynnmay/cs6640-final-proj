@@ -234,13 +234,13 @@ def run_experiment(method="standard", seed=0, epochs=200, alpha=1.0, batch_size=
 
 def quick_test(method, epochs=2, seed=0, **kwargs):
     """Short end-to-end run to check that a method trains. Results go in runs_test/ (never in
-    runs/), and it always starts fresh, so it cannot interfere with your real runs."""
+    runs/), and it always starts fresh, so it cannot interfere with real runs."""
     return run_experiment(method=method, seed=seed, epochs=epochs, out_dir="runs_test",
                           resume=False, **kwargs)
 
 
 def preview_mixing(method, alpha=1.0, n=8, data_root="data", seed=0):
-    """Show n training images before and after MixUp/CutMix so you can check it by eye."""
+    """Show n training images before and after MixUp/CutMix"""
     import matplotlib.pyplot as plt
 
     if method not in ("mixup", "cutmix"):
